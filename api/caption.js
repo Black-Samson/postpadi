@@ -10,10 +10,18 @@ const MODE_RULES = {
   switch: 'Rewrite the previous caption in the requested language, keeping the same meaning.',
 }
 
+const LANGUAGES = {
+  english: 'simple, friendly Nigerian English',
+  pidgin: 'Nigerian Pidgin English (natural, the way Lagos traders talk on WhatsApp — e.g. "E don land", "no dull yourself", "sharp sharp")',
+  yoruba: 'Yorùbá, with correct tone marks and under-dots (ẹ, ọ, ṣ, à, á…), in the warm, simple style a Yoruba market seller uses — not stiff or textbook',
+  hausa: 'Hausa, in the natural, simple style a Hausa trader in Kano would use on WhatsApp — not stiff or textbook',
+  igbo: 'Igbo, with correct tone/dot marks (ị, ọ, ụ, ṅ), in the natural, simple style an Igbo trader in Onitsha would use — not stiff or textbook',
+}
+const NEEDS_MEANING = new Set(['yoruba', 'hausa', 'igbo'])
+
 function buildPrompt({ price, name, code, shopName, lang, mode, previous }) {
-  const language = lang === 'pidgin'
-    ? 'Nigerian Pidgin English (natural, the way Lagos traders talk on WhatsApp — e.g. "E don land", "no dull yourself", "sharp sharp")'
-    : 'simple, friendly Nigerian English'
+  const language = LANGUAGES[lang] || LANGUAGES.english
+  const meaning = NEEDS_MEANING.has(lang)
   return `You are PostPadi, an assistant that helps small Nigerian businesses sell on WhatsApp Status.
 Look at the product photo and write a short sales caption.
 
@@ -30,9 +38,10 @@ Rules:
 - Mention 1 real selling point you can see (colour, material, size, freshness, style).
 - Include the price if given and the item code as "#${code}".
 - End with a call to action to send a DM. Do not include any links or phone numbers.
+- Keep the price digits and "#${code}" exactly as given, even when writing in another language.
 ${previous ? `Previous caption: """${previous.slice(0, 500)}"""` : ''}
 
-Reply with JSON only: {"name": "short product name, 2-4 words", "caption": "the caption"}`
+Reply with JSON only: {"name": "short product name in English, 2-4 words", "caption": "the caption"${meaning ? ', "english": "a faithful English translation of the caption, so the seller can check it"' : ''}}`
 }
 
 export default async function handler(req, res) {
@@ -70,7 +79,11 @@ export default async function handler(req, res) {
     let out
     try { out = JSON.parse(text.replace(/^```(json)?|```$/g, '').trim()) } catch { out = { caption: text.trim() } }
     if (!out.caption) return res.status(502).json({ error: 'AI returned an empty caption' })
-    return res.status(200).json({ name: String(out.name || '').slice(0, 60), caption: String(out.caption).slice(0, 600) })
+    return res.status(200).json({
+      name: String(out.name || '').slice(0, 60),
+      caption: String(out.caption).slice(0, 600),
+      english: out.english ? String(out.english).slice(0, 600) : '',
+    })
   } catch (e) {
     return res.status(500).json({ error: e.message })
   }

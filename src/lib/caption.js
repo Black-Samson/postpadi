@@ -44,13 +44,18 @@ export async function getCaption({ photo, product, shop, lang, mode = 'new' }) {
     })
     const data = await res.json().catch(() => ({}))
     if (!res.ok || !data.caption) throw new Error(data.error || `AI error ${res.status}`)
-    return { name: data.name || product.name, caption: data.caption, source: 'ai' }
+    return { name: data.name || product.name, caption: data.caption, english: data.english || '', source: 'ai' }
   } catch (e) {
+    // Ready-made captions exist only for English and Pidgin; other languages fall back to English.
+    const beta = !['english', 'pidgin'].includes(lang)
     return {
       name: product.name,
-      caption: templateCaption({ ...product, lang }),
+      caption: templateCaption({ ...product, lang: beta ? 'english' : lang }),
+      english: '',
       source: 'template',
-      note: 'AI no dey available right now, so we used a ready-made caption. You fit edit am.',
+      note: beta
+        ? 'AI is not available right now, so we used a ready-made English caption. Try again in a moment for your language.'
+        : 'AI no dey available right now, so we used a ready-made caption. You fit edit am.',
       error: e.message,
     }
   }
