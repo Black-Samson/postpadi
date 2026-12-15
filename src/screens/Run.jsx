@@ -37,7 +37,7 @@ export default function Run({ shop, products, onPosted, onExit }) {
     const secs = Math.round((Date.now() - started.current) / 1000)
     const time = secs < 60 ? `${secs}s` : `${Math.floor(secs / 60)}m ${secs % 60}s`
     return (
-      <div className="grid min-h-dvh place-items-center bg-padi p-6 text-center text-white">
+      <div className="grid min-h-dvh place-items-center bg-head p-6 text-center text-white">
         <div>
           <p className="text-7xl">🎉</p>
           <h1 className="mt-4 text-3xl font-extrabold">Morning run done!</h1>
@@ -49,7 +49,7 @@ export default function Run({ shop, products, onPosted, onExit }) {
     )
   }
 
-  const tone = { ok: 'bg-padi-soft text-padi-dark', warn: 'bg-amber-50 text-amber-900', info: 'bg-black/5 text-ink' }
+  const tone = { ok: 'bg-padi-soft text-padi-dark', warn: 'bg-warn text-warn-ink', info: 'bg-ink/5 text-ink' }
 
   return (
     <div className="min-h-dvh pb-40">
@@ -64,14 +64,14 @@ export default function Run({ shop, products, onPosted, onExit }) {
 
         {banner && <p role="status" className={`mt-3 rounded-2xl p-3 text-sm font-semibold ${tone[banner.tone]}`}>{banner.text}</p>}
 
-        <details className="mt-3 rounded-2xl bg-white p-3 shadow-sm">
+        <details className="mt-3 rounded-2xl bg-card p-3 shadow-sm">
           <summary className="cursor-pointer text-sm font-bold">Caption to paste</summary>
           <p className="mt-2 whitespace-pre-wrap break-words text-sm">{fullCaption(shop, p)}</p>
           <Button variant="soft" className="mt-2 w-full text-sm" onClick={async () => { const ok = await copyText(fullCaption(shop, p)); setBanner({ tone: ok ? 'ok' : 'warn', text: ok ? 'Caption copied ✔' : 'Copy failed — long-press the text above to copy.' }) }}>📋 Copy caption again</Button>
         </details>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-black/5 bg-white/95 p-3 backdrop-blur" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card/95 p-3 backdrop-blur" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
         <div className="mx-auto max-w-lg space-y-2">
           {phase !== 'shared' ? (
             <Button className="w-full text-lg" onClick={share} disabled={phase === 'sharing'}>

@@ -90,7 +90,7 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
       {!photo ? (
         <div className="mx-auto max-w-lg p-5">
           <button onClick={() => fileRef.current.click()}
-            className="flex aspect-[9/12] w-full flex-col items-center justify-center gap-3 rounded-3xl border-4 border-dashed border-padi/40 bg-white text-padi active:bg-padi-soft">
+            className="flex aspect-[9/12] w-full flex-col items-center justify-center gap-3 rounded-3xl border-4 border-dashed border-padi/40 bg-card text-padi active:bg-padi-soft">
             <span className="text-6xl">📸</span>
             <span className="text-xl font-extrabold">Snap or pick product photo</span>
             <span className="text-sm text-ink/60">Good light, product in the middle</span>
@@ -102,12 +102,12 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
           <div>
             <div className="relative mx-auto w-full max-w-[340px] overflow-hidden rounded-3xl bg-black shadow-xl" style={{ aspectRatio: '9/16' }}>
               <BlobImg blob={status} alt="Status preview" className="h-full w-full object-cover" />
-              {rendering && <div className="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold"><Spinner /> updating</div>}
+              {rendering && <div className="absolute right-3 top-3 rounded-full bg-card/90 px-3 py-1 text-xs font-bold"><Spinner /> updating</div>}
             </div>
             <div className="mx-auto mt-3 flex max-w-[340px] gap-2">
               {STYLES.map(s => (
                 <button key={s.id} onClick={() => setStyle(s.id)}
-                  className={`min-h-11 flex-1 rounded-xl border-2 text-sm font-bold ${style === s.id ? 'border-padi bg-padi-soft text-padi' : 'border-black/10 bg-white'}`}>{s.label}</button>
+                  className={`min-h-11 flex-1 rounded-xl border-2 text-sm font-bold ${style === s.id ? 'border-padi bg-padi-soft text-padi' : 'border-line bg-card'}`}>{s.label}</button>
               ))}
             </div>
             <Button variant="ghost" className="mx-auto mt-1 block" onClick={() => fileRef.current.click()}>Change photo</Button>
@@ -127,12 +127,12 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
               <input className={inputCls} value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Ankara tote bag" maxLength={40} />
             </Field>
 
-            <div className="rounded-2xl bg-white p-4 shadow-sm">
+            <div className="rounded-2xl bg-card p-4 shadow-sm">
               <span className="text-sm font-bold">Caption language</span>
               <div className="-mx-1 mt-2 mb-3 flex gap-2 overflow-x-auto px-1 pb-1">
                 {LANGS.map(l => (
                   <button key={l.id} onClick={() => pickLang(l.id)} disabled={!!aiBusy}
-                    className={`min-h-10 shrink-0 rounded-full border-2 px-4 text-sm font-bold ${lang === l.id ? 'border-padi bg-padi text-white' : 'border-black/10 bg-white'}`}>
+                    className={`min-h-10 shrink-0 rounded-full border-2 px-4 text-sm font-bold ${lang === l.id ? 'border-padi bg-padi text-white' : 'border-line bg-card'}`}>
                     {l.label}{l.beta && <span className={`ml-1 text-[10px] ${lang === l.id ? 'text-sun' : 'text-ink/50'}`}>BETA</span>}
                   </button>
                 ))}
@@ -148,8 +148,8 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
                     <Button variant="soft" className="!px-2 text-sm" disabled={!!aiBusy || !caption} onClick={() => ai('shorter')}>{aiBusy === 'shorter' ? <Spinner /> : '✂️'} Shorter</Button>
                   </div>
                   {langOf(lang).beta && caption && (
-                    <div className="mt-3 rounded-xl border border-sun/60 bg-amber-50 p-3 text-sm">
-                      <p className="text-xs font-extrabold uppercase text-amber-900">English meaning · check before posting</p>
+                    <div className="mt-3 rounded-xl border border-sun/60 bg-warn p-3 text-sm">
+                      <p className="text-xs font-extrabold uppercase text-warn-ink">English meaning · check before posting</p>
                       <p className="mt-1 text-ink/80">{meaning || 'No translation came back — ask the AI to Rewrite, or check with someone who speaks ' + langOf(lang).label + '.'}</p>
                       <p className="mt-2 text-xs text-ink/55">{langOf(lang).label} captions are in Beta and can have mistakes.</p>
                     </div>
@@ -157,15 +157,15 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
                 </>
               )}
               {aiBusy === 'new' && !caption && <p className="mt-2 text-sm text-ink/60"><Spinner /> Padi dey look your product…</p>}
-              {aiNote && <p className="mt-2 whitespace-pre-line break-words rounded-lg bg-amber-50 p-2 text-xs text-amber-900">{aiNote}</p>}
+              {aiNote && <p className="mt-2 whitespace-pre-line break-words rounded-lg bg-warn p-2 text-xs text-warn-ink">{aiNote}</p>}
               {caption && (
-                <p className="mt-3 break-all rounded-lg bg-[#f4f6f2] p-2 text-xs text-ink/60">
+                <p className="mt-3 break-all rounded-lg bg-page p-2 text-xs text-ink/60">
                   + order link added automatically: “Hi {shop.name}, I want item #{code}{name ? ` (${name})` : ''}”
                 </p>
               )}
             </div>
 
-            <label className="flex min-h-12 items-center justify-between rounded-2xl bg-white px-4 py-3 shadow-sm">
+            <label className="flex min-h-12 items-center justify-between rounded-2xl bg-card px-4 py-3 shadow-sm">
               <span className="font-bold">Add to today's morning run</span>
               <input type="checkbox" className="h-6 w-6 accent-[#0f7b4b]" checked={queued} onChange={e => setQueued(e.target.checked)} />
             </label>
@@ -183,7 +183,7 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
       )}
 
       {photo && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-black/5 bg-white/95 p-3 backdrop-blur" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card/95 p-3 backdrop-blur" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
           <div className="mx-auto flex max-w-lg gap-2">
             <Button className="flex-1" onClick={save} disabled={saving || !caption || !!aiBusy}>
               {saving ? <Spinner /> : '✔'} {caption ? `Save ${naira(price) || 'product'}` : 'Write a caption first'}

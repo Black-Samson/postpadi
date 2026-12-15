@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react'
 export function Button({ variant = 'primary', className = '', ...props }) {
   const styles = {
     primary: 'bg-padi text-white active:bg-padi-dark',
-    sun: 'bg-sun text-ink active:brightness-95',
-    soft: 'bg-white text-ink border border-black/10 active:bg-black/5',
+    sun: 'bg-sun text-[#13201a] active:brightness-95',
+    soft: 'bg-card text-ink border border-line active:bg-ink/5',
     ghost: 'bg-transparent text-padi active:bg-padi-soft',
-    danger: 'bg-white text-red-700 border border-red-200 active:bg-red-50',
+    danger: 'bg-card text-danger border border-danger/30 active:bg-danger-soft',
   }
   return (
     <button
@@ -18,7 +18,7 @@ export function Button({ variant = 'primary', className = '', ...props }) {
 
 export function TopBar({ title, onBack, right }) {
   return (
-    <header className="sticky top-0 z-20 flex items-center gap-2 bg-padi px-3 py-3 text-white shadow-sm" style={{ paddingTop: 'max(12px, env(safe-area-inset-top))' }}>
+    <header className="sticky top-0 z-20 flex items-center gap-2 bg-head px-3 py-3 text-white shadow-sm" style={{ paddingTop: 'max(12px, env(safe-area-inset-top))' }}>
       {onBack && (
         <button onClick={onBack} aria-label="Back" className="grid h-10 w-10 place-items-center rounded-full text-2xl active:bg-white/15">←</button>
       )}
@@ -38,7 +38,7 @@ export function Field({ label, hint, children }) {
   )
 }
 
-export const inputCls = 'w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-base outline-none focus:border-padi focus:ring-2 focus:ring-padi/25'
+export const inputCls = 'w-full rounded-xl border border-line bg-card px-4 py-3 text-base outline-none focus:border-padi focus:ring-2 focus:ring-padi/25'
 
 export function Toast({ message, onDone }) {
   useEffect(() => {
@@ -48,7 +48,7 @@ export function Toast({ message, onDone }) {
   }, [message, onDone])
   if (!message) return null
   return (
-    <div role="status" style={{ top: 'max(72px, calc(env(safe-area-inset-top) + 64px))' }} className="fixed inset-x-4 z-50 mx-auto max-w-md rounded-2xl bg-ink px-4 py-3 text-center text-sm font-semibold text-white shadow-lg">
+    <div role="status" style={{ top: 'max(72px, calc(env(safe-area-inset-top) + 64px))' }} className="fixed inset-x-4 z-50 mx-auto max-w-md rounded-2xl bg-[#13201a] px-4 py-3 text-center text-sm font-semibold text-white shadow-lg ring-1 ring-white/10 dark:bg-[#26372e]">
       {message}
     </div>
   )
@@ -63,7 +63,7 @@ export function BlobImg({ blob, className = '', alt = '' }) {
     setUrl(u)
     return () => URL.revokeObjectURL(u)
   }, [blob])
-  if (!url) return <div className={`bg-black/10 ${className}`} />
+  if (!url) return <div className={`bg-ink/10 ${className}`} />
   return <img src={url} alt={alt} className={className} />
 }
 

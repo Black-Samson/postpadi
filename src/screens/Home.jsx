@@ -11,17 +11,24 @@ export default function Home({ shop, products, onAdd, onSample, onOpen, onRun, o
 
   return (
     <div className="min-h-dvh pb-28">
-      <header className="bg-padi px-5 pb-16 text-white" style={{ paddingTop: 'max(20px, env(safe-area-inset-top))' }}>
+      <header className="bg-head px-5 pb-16 text-white" style={{ paddingTop: 'max(20px, env(safe-area-inset-top))' }}>
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-2"><img src="/icon-192.png" alt="" className="h-9 w-9 rounded-xl ring-2 ring-white/30" /><span className="text-base font-extrabold text-white">Post<span className="text-sun">Padi</span></span></span>
-          <button onClick={onSettings} aria-label="Shop settings" className="grid h-11 w-11 place-items-center rounded-full text-xl active:bg-white/15">⚙️</button>
+          <button onClick={onSettings} aria-label="Shop settings and dark mode"
+            className="flex h-11 items-center gap-2 rounded-full bg-white/12 px-4 text-sm font-bold ring-1 ring-white/20 active:bg-white/20">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" /><circle cx="9" cy="7" r="2.4" fill="currentColor" />
+              <line x1="4" y1="17" x2="20" y2="17" /><circle cx="15" cy="17" r="2.4" fill="currentColor" />
+            </svg>
+            Settings
+          </button>
         </div>
         <h1 className="mt-2 text-2xl font-extrabold leading-tight">{greet}, {shop.name} 👋🏾</h1>
         <p className="mt-1 text-white/80">Let's get your products on Status.</p>
       </header>
 
       <div className="mx-auto -mt-10 max-w-3xl px-4">
-        <section className="rounded-3xl bg-white p-5 shadow-lg">
+        <section className="rounded-3xl bg-card p-5 shadow-lg">
           <div className="flex items-end justify-between gap-3">
             <div>
               <p className="text-sm font-bold text-ink/60">Today's morning run</p>
@@ -47,7 +54,7 @@ export default function Home({ shop, products, onAdd, onSample, onOpen, onRun, o
         </div>
 
         {products.length === 0 ? (
-          <div className="mt-3 rounded-3xl border-2 border-dashed border-black/10 bg-white p-6 text-center">
+          <div className="mt-3 rounded-3xl border-2 border-dashed border-line bg-card p-6 text-center">
             <p className="text-5xl">🛍️</p>
             <p className="mt-2 font-bold">No products yet</p>
             <p className="text-sm text-ink/60">Snap a product and PostPadi will make the Status image and caption for you.</p>
@@ -59,7 +66,7 @@ export default function Home({ shop, products, onAdd, onSample, onOpen, onRun, o
         ) : (
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {products.map(p => (
-              <div key={p.id} className="overflow-hidden rounded-2xl bg-white shadow-sm">
+              <div key={p.id} className="overflow-hidden rounded-2xl bg-card shadow-sm">
                 <button onClick={() => onOpen(p.id)} className="relative block w-full" aria-label={`Open item ${p.code}`}>
                   <BlobImg blob={p.status} alt="" className="aspect-[9/16] w-full object-cover" />
                   {postedToday(p) && <span className="absolute left-2 top-2 rounded-full bg-padi px-2 py-1 text-xs font-bold text-white">Posted ✔</span>}
