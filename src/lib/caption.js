@@ -57,6 +57,7 @@ export async function getCaption({ photo, product, shop, lang, mode = 'new' }) {
         ? 'AI is not available right now, so we used a ready-made English caption. Try again in a moment for your language.'
         : 'AI no dey available right now, so we used a ready-made caption. You fit edit am.',
       error: e.message,
+      reason: e.message,
     }
   }
 }

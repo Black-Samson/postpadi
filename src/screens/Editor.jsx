@@ -57,7 +57,7 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
     setMeaning(r.english || '')
     if (r.source === 'template' && langOf(nextLang).beta) setLang('english')
     if (!name && r.name) setName(r.name)
-    if (r.note) setAiNote(r.note)
+    if (r.note) setAiNote(r.reason ? `${r.note}\nReason: ${r.reason}` : r.note)
     setAiBusy('')
   }
 
@@ -157,7 +157,7 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
                 </>
               )}
               {aiBusy === 'new' && !caption && <p className="mt-2 text-sm text-ink/60"><Spinner /> Padi dey look your product…</p>}
-              {aiNote && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-900">{aiNote}</p>}
+              {aiNote && <p className="mt-2 whitespace-pre-line break-words rounded-lg bg-amber-50 p-2 text-xs text-amber-900">{aiNote}</p>}
               {caption && (
                 <p className="mt-3 break-all rounded-lg bg-[#f4f6f2] p-2 text-xs text-ink/60">
                   + order link added automatically: “Hi {shop.name}, I want item #{code}{name ? ` (${name})` : ''}”
