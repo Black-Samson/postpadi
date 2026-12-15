@@ -48,7 +48,7 @@ export function Toast({ message, onDone }) {
   }, [message, onDone])
   if (!message) return null
   return (
-    <div role="status" className="fixed inset-x-4 bottom-6 z-50 mx-auto max-w-md rounded-2xl bg-ink px-4 py-3 text-center text-sm font-semibold text-white shadow-lg">
+    <div role="status" style={{ top: 'max(72px, calc(env(safe-area-inset-top) + 64px))' }} className="fixed inset-x-4 z-50 mx-auto max-w-md rounded-2xl bg-ink px-4 py-3 text-center text-sm font-semibold text-white shadow-lg">
       {message}
     </div>
   )
