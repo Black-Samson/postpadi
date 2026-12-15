@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button, Field, TopBar, inputCls } from '../components/ui.jsx'
 import { normalizePhone } from '../lib/format.js'
+import { LANGS, langOf } from '../lib/langs.js'
 
 const COLORS = ['#0f7b4b', '#1d4ed8', '#b91c1c', '#7c3aed', '#c2410c', '#0f172a', '#be185d', '#0e7490']
 
@@ -17,7 +18,7 @@ export default function Setup({ shop, onSave, onBack }) {
         <div className="bg-padi px-6 pb-10 pt-12 text-white">
           <p className="text-sm font-bold uppercase tracking-wide text-sun">PostPadi</p>
           <h1 className="mt-2 text-3xl font-extrabold leading-tight">Your WhatsApp Status padi 📲</h1>
-          <p className="mt-3 text-white/85">Snap your products, get ready-to-post Status images with captions — in English or Pidgin. Set up your shop once.</p>
+          <p className="mt-3 text-white/85">Snap your products, get ready-to-post Status images with captions — in English, Pidgin, Yorùbá, Hausa or Igbo. Set up your shop once.</p>
         </div>
       )}
       <form
@@ -40,12 +41,15 @@ export default function Setup({ shop, onSave, onBack }) {
           </div>
         </Field>
         <Field label="Caption language">
-          <div className="grid grid-cols-2 gap-2">
-            {[['english', '🇬🇧 English'], ['pidgin', '🇳🇬 Pidgin']].map(([v, l]) => (
-              <button type="button" key={v} onClick={() => setLang(v)}
-                className={`min-h-12 rounded-xl border-2 font-bold ${lang === v ? 'border-padi bg-padi-soft text-padi' : 'border-black/10 bg-white'}`}>{l}</button>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {LANGS.map(l => (
+              <button type="button" key={l.id} onClick={() => setLang(l.id)}
+                className={`min-h-12 rounded-xl border-2 font-bold ${lang === l.id ? 'border-padi bg-padi-soft text-padi' : 'border-black/10 bg-white'}`}>
+                {l.label}{l.beta && <span className="ml-1 rounded bg-sun px-1.5 py-0.5 text-[11px] text-ink">Beta</span>}
+              </button>
             ))}
           </div>
+          {langOf(lang).beta && <span className="mt-2 block text-xs text-ink/60">Beta: AI captions in {langOf(lang).label} can have mistakes. PostPadi shows the English meaning so you can check before posting.</span>}
         </Field>
         <Button type="submit" className="w-full" disabled={!name.trim() || !phoneOk}>
           {shop ? 'Save changes' : "Let's go →"}

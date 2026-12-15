@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">PostPadi</h1>
-<p align="center"><b>Your WhatsApp Status padi.</b><br/>Snap a product → get a ready-to-post Status image and an AI caption in English or Pidgin → post 10 products in about 2 minutes.</p>
+<p align="center"><b>Your WhatsApp Status padi.</b><br/>Snap a product → get a ready-to-post Status image and an AI caption in English, Pidgin, Yorùbá, Hausa or Igbo → post 10 products in about 2 minutes.</p>
 
 <p align="center">
   Built for <b>Zura Hack: Beta Edition</b> · Track: <b>AI and agents</b> · #zurahack
@@ -32,7 +32,7 @@ WhatsApp also has **no official way for any app to post Status for you** — too
 |---|---|
 | 📸 Snap | Take or pick a product photo. |
 | 🖼️ Status image | Builds a finished 9:16 Status image: price tag, item code (#12) and shop name burned in. 3 styles. |
-| ✨ AI caption | AI looks at the photo and writes a sales caption in **English or Nigerian Pidgin**. Rewrite, make it shorter, or switch language in one tap. |
+| ✨ AI caption | AI looks at the photo and writes a sales caption in **English, Nigerian Pidgin, Yorùbá, Hausa or Igbo**. Rewrite, make it shorter, or switch language in one tap. |
 | 🔗 Order link | Every caption ends with a link that opens a chat: *"Hi Ade's Fashion Hub, I want item #12 (Ankara bag)"* — so you know exactly which post sold. |
 | ☀️ Morning run | Queue products at night. In the morning PostPadi walks you through them: **Share → Paste → Posted ✔ → next**, with a progress bar. |
 
@@ -44,7 +44,7 @@ We tested it: when a web app shares an image to WhatsApp, WhatsApp **drops the c
 - **Phone-first** — big buttons, works in Chrome on Android, can be added to the home screen.
 - **No sign-up, no database** — shop settings and products are saved on the seller's own phone (localStorage + IndexedDB).
 - **3 Status styles** — Spotlight (blurred background), Brand card (your brand colour), Full photo.
-- **AI captions in English or Pidgin** with Rewrite / Shorter / Switch language.
+- **AI captions in 5 Nigerian languages** — English and Pidgin, plus Yorùbá, Hausa and Igbo in **Beta**. For Beta languages PostPadi also shows the **English meaning**, so the seller can check the caption before posting.
 - **Never stuck** — if the AI is unavailable, PostPadi falls back to ready-made English/Pidgin captions the seller can edit.
 - **Item codes + WhatsApp order links** to track which post brought the customer.
 - **Guided morning run** with "posted today" tracking and a finish summary ("10 Statuses posted in 2m 14s").
@@ -58,7 +58,7 @@ We tested it: when a web app shares an image to WhatsApp, WhatsApp **drops the c
 │  phone (PWA) │                    │ (in the browser)     │
 │              │   small photo      ┌──────────────────────┐
 │              │ ─────────────────▶ │ /api/caption         │──▶ Gemini (vision)
-│              │ ◀───────────────── │ Vercel function      │    caption + product name
+│              │ ◀───────────────── │ Vercel function      │    caption + name (+ English meaning)
 │              │   caption JSON     └──────────────────────┘
 │              │
 │  Morning run │ 1. copy caption + order link to clipboard
@@ -140,7 +140,7 @@ Without a key the app still works, using ready-made captions.
 - **Inquiry tracker** — paste a customer chat, AI pulls out who wants what and who to follow up today.
 - **Best-time tips** — learn which products and posting times bring the most "item #" messages.
 - **Sync across phones** for shops with more than one staff member.
-- More Nigerian languages: Yoruba, Hausa, Igbo captions.
+- Take Yorùbá, Hausa and Igbo out of Beta with native-speaker review and feedback from sellers.
 
 ## Credits
 
