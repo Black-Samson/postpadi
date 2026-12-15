@@ -34,6 +34,8 @@ WhatsApp also has **no official way for any app to post Status for you** — too
 | 🖼️ Status image | Builds a finished 9:16 Status image: price tag, item code (#12) and shop name burned in. 3 styles. |
 | ✨ AI caption | AI looks at the photo and writes a sales caption in **English, Nigerian Pidgin, Yorùbá, Hausa or Igbo**. Rewrite, make it shorter, or switch language in one tap. |
 | 🔗 Order link | Every caption ends with a link that opens a chat: *"Hi Ade's Fashion Hub, I want item #12 (Ankara bag)"* — so you know exactly which post sold. |
+| 🖼️ Batch add | Pick up to 10 photos, type prices, and PostPadi makes every Status image and caption in one go. |
+| 💬 Inquiry counter | Tap **+1 asked** when a customer DMs about an item; *Most asked* shows what really sells. |
 | ☀️ Morning run | Queue products at night. In the morning PostPadi walks you through them: **Share → Paste → Posted ✔ → next**, with a progress bar. |
 
 ### Why "copy, then share"?
@@ -48,6 +50,9 @@ We tested it: when a web app shares an image to WhatsApp, WhatsApp **drops the c
 - **Never stuck** — if the AI is unavailable, PostPadi falls back to ready-made English/Pidgin captions the seller can edit.
 - **Item codes + WhatsApp order links** to track which post brought the customer.
 - **Guided morning run** with "posted today" tracking and a finish summary ("10 Statuses posted in 2m 14s").
+- **Batch add** — up to 10 products at once, captions and images made automatically.
+- **Inquiry counter + Most asked ranking** — see which products customers actually want.
+- **Dark mode** — Light, Dark or Auto (follows the phone).
 - **Sample product** so anyone (including judges) can try it without their own photos.
 
 ## How it works
@@ -97,6 +102,7 @@ postpadi/
 │   │   ├── Setup.jsx       # One-time shop setup
 │   │   ├── Home.jsx        # Morning-run card + product grid
 │   │   ├── Editor.jsx      # Add/edit product, live preview, AI tools
+│   │   ├── Batch.jsx       # Add many products at once
 │   │   └── Run.jsx         # Guided share → posted → next flow
 │   └── lib/
 │       ├── image.js        # Status image maker (3 styles)
@@ -104,6 +110,8 @@ postpadi/
 │       ├── share.js        # Copy caption, share image, download fallback
 │       ├── format.js       # ₦ prices, phone numbers, wa.me order links
 │       ├── store.js        # On-device storage
+│       ├── theme.js        # Light / dark / auto
+│       ├── langs.js        # Caption languages
 │       └── sample.js       # Sample product photo
 └── .env.example
 ```
@@ -137,7 +145,7 @@ Without a key the app still works, using ready-made captions.
 ## What's next
 
 - **Auto-post the moment WhatsApp allows it** — switch to full automation when an official Status API exists.
-- **Inquiry tracker** — paste a customer chat, AI pulls out who wants what and who to follow up today.
+- **Smarter inquiry tracker** — paste a customer chat, AI logs the ask and who to follow up today.
 - **Best-time tips** — learn which products and posting times bring the most "item #" messages.
 - **Sync across phones** for shops with more than one staff member.
 - Take Yorùbá, Hausa and Igbo out of Beta with native-speaker review and feedback from sellers.
