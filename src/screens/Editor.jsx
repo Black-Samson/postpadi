@@ -5,6 +5,7 @@ import { getCaption } from '../lib/caption.js'
 import { fullCaption, naira } from '../lib/format.js'
 import { nextCode } from '../lib/store.js'
 import { copyText } from '../lib/share.js'
+import { LANGS, langOf } from '../lib/langs.js'
 
 export default function Editor({ shop, product, initialPhoto, onSave, onDelete, onBack, toast }) {
   const isNew = !product
@@ -14,6 +15,7 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
   const [name, setName] = useState(product?.name || '')
   const [caption, setCaption] = useState(product?.caption || '')
   const [lang, setLang] = useState(product?.lang || shop.lang || 'english')
+  const [meaning, setMeaning] = useState(product?.meaning || '')
   const [style, setStyle] = useState(product?.style || 'spotlight')
   const [queued, setQueued] = useState(product ? product.queued : true)
   const [status, setStatus] = useState(product?.status || null)
@@ -52,13 +54,15 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
     setAiBusy(mode); setAiNote('')
     const r = await getCaption({ photo, product: { code, price, name, caption }, shop, lang: nextLang, mode })
     setCaption(r.caption)
+    setMeaning(r.english || '')
+    if (r.source === 'template' && langOf(nextLang).beta) setLang('english')
     if (!name && r.name) setName(r.name)
     if (r.note) setAiNote(r.note)
     setAiBusy('')
   }
 
-  function switchLang() {
-    const next = lang === 'pidgin' ? 'english' : 'pidgin'
+  function pickLang(next) {
+    if (next === lang || aiBusy) return
     setLang(next)
     if (caption) ai('switch', next)
   }
@@ -71,7 +75,7 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
         id: product?.id || crypto.randomUUID(),
         createdAt: product?.createdAt || Date.now(),
         postedOn: product?.postedOn || null,
-        code, photo, price, name: name.trim(), caption: caption.trim(), lang, style, queued, status: fresh,
+        code, photo, price, name: name.trim(), caption: caption.trim(), meaning: langOf(lang).beta ? meaning : '', lang, style, queued, status: fresh,
       })
     } finally { setSaving(false) }
   }
@@ -93,7 +97,7 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
           </button>
         </div>
       ) : (
-        <div className="mx-auto grid max-w-5xl gap-5 p-4 md:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 p-4 md:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
           {/* Preview */}
           <div>
             <div className="relative mx-auto w-full max-w-[340px] overflow-hidden rounded-3xl bg-black shadow-xl" style={{ aspectRatio: '9/16' }}>
@@ -110,7 +114,7 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
           </div>
 
           {/* Details */}
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <Field label="Price (₦)">
                 <input className={inputCls} value={price} onChange={e => setPrice(e.target.value)} inputMode="numeric" placeholder="15,000" />
@@ -124,20 +128,32 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
             </Field>
 
             <div className="rounded-2xl bg-white p-4 shadow-sm">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-sm font-bold">Caption</span>
-                <span className="rounded-full bg-padi-soft px-3 py-1 text-xs font-bold text-padi">{lang === 'pidgin' ? '🇳🇬 Pidgin' : '🇬🇧 English'}</span>
+              <span className="text-sm font-bold">Caption language</span>
+              <div className="-mx-1 mt-2 mb-3 flex gap-2 overflow-x-auto px-1 pb-1">
+                {LANGS.map(l => (
+                  <button key={l.id} onClick={() => pickLang(l.id)} disabled={!!aiBusy}
+                    className={`min-h-10 shrink-0 rounded-full border-2 px-4 text-sm font-bold ${lang === l.id ? 'border-padi bg-padi text-white' : 'border-black/10 bg-white'}`}>
+                    {l.label}{l.beta && <span className={`ml-1 text-[10px] ${lang === l.id ? 'text-sun' : 'text-ink/50'}`}>BETA</span>}
+                  </button>
+                ))}
               </div>
               {!caption && !aiBusy ? (
                 <Button variant="sun" className="w-full" onClick={() => ai('new')}>✨ Write my caption with AI</Button>
               ) : (
                 <>
                   <textarea className={`${inputCls} min-h-32`} value={caption} onChange={e => setCaption(e.target.value)} disabled={!!aiBusy} />
-                  <div className="mt-2 grid grid-cols-3 gap-2">
+                  {aiBusy === 'switch' && <p className="mt-1 text-xs text-ink/60"><Spinner /> Writing it in {langOf(lang).label}…</p>}
+                  <div className="mt-2 grid grid-cols-2 gap-2">
                     <Button variant="soft" className="!px-2 text-sm" disabled={!!aiBusy} onClick={() => ai('rewrite')}>{aiBusy === 'rewrite' || aiBusy === 'new' ? <Spinner /> : '🔄'} Rewrite</Button>
                     <Button variant="soft" className="!px-2 text-sm" disabled={!!aiBusy || !caption} onClick={() => ai('shorter')}>{aiBusy === 'shorter' ? <Spinner /> : '✂️'} Shorter</Button>
-                    <Button variant="soft" className="!px-2 text-sm" disabled={!!aiBusy} onClick={switchLang}>{aiBusy === 'switch' ? <Spinner /> : '🔁'} {lang === 'pidgin' ? 'English' : 'Pidgin'}</Button>
                   </div>
+                  {langOf(lang).beta && caption && (
+                    <div className="mt-3 rounded-xl border border-sun/60 bg-amber-50 p-3 text-sm">
+                      <p className="text-xs font-extrabold uppercase text-amber-900">English meaning · check before posting</p>
+                      <p className="mt-1 text-ink/80">{meaning || 'No translation came back — ask the AI to Rewrite, or check with someone who speaks ' + langOf(lang).label + '.'}</p>
+                      <p className="mt-2 text-xs text-ink/55">{langOf(lang).label} captions are in Beta and can have mistakes.</p>
+                    </div>
+                  )}
                 </>
               )}
               {aiBusy === 'new' && !caption && <p className="mt-2 text-sm text-ink/60"><Spinner /> Padi dey look your product…</p>}
