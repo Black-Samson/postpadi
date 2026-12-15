@@ -1,7 +1,15 @@
 // Vercel serverless function: looks at the product photo and writes a WhatsApp Status caption.
 // The Gemini key lives only here, in the GEMINI_API_KEY environment variable — never in the browser.
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
+// Try current models in order; if one is retired, missing or out of free quota, try the next.
+const MODELS = [
+  process.env.GEMINI_MODEL,
+  'gemini-3.6-flash',
+  'gemini-3.5-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-2.5-flash',
+].filter(Boolean)
 
 const MODE_RULES = {
   new: 'Write a fresh caption.',
@@ -68,21 +76,29 @@ export default async function handler(req, res) {
   }
 
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify(payload),
-    })
-    const data = await r.json()
-    if (!r.ok) return res.status(502).json({ error: data?.error?.message || 'AI request failed' })
-    const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || ''
+    let data, lastError = 'AI request failed', used = ''
+    for (const model of [...new Set(MODELS)]) {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify(payload),
+      })
+      const d = await r.json().catch(() => ({}))
+      if (r.ok) { data = d; used = model; break }
+      lastError = `${model}: ${d?.error?.message || 'HTTP ' + r.status}`
+      // Bad key → no point trying other models
+      if (r.status === 401 || r.status === 403 || /API key/i.test(lastError)) break
+    }
+    if (!data) return res.status(502).json({ error: lastError })
+    const text = data?.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text || '').join('') || ''
     let out
     try { out = JSON.parse(text.replace(/^```(json)?|```$/g, '').trim()) } catch { out = { caption: text.trim() } }
-    if (!out.caption) return res.status(502).json({ error: 'AI returned an empty caption' })
+    if (!out.caption) return res.status(502).json({ error: `${used}: AI returned an empty caption` })
     return res.status(200).json({
       name: String(out.name || '').slice(0, 60),
       caption: String(out.caption).slice(0, 600),
       english: out.english ? String(out.english).slice(0, 600) : '',
+      model: used,
     })
   } catch (e) {
     return res.status(500).json({ error: e.message })
