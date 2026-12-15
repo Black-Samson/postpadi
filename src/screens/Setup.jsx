@@ -16,7 +16,7 @@ export default function Setup({ shop, onSave, onBack }) {
     <div className="min-h-dvh">
       {shop ? <TopBar title="Shop settings" onBack={onBack} /> : (
         <div className="bg-padi px-6 pb-10 pt-12 text-white">
-          <p className="text-sm font-bold uppercase tracking-wide text-sun">PostPadi</p>
+          <div className="flex items-center gap-3"><img src="/icon-192.png" alt="PostPadi logo" className="h-14 w-14 rounded-2xl ring-2 ring-white/30" /><span className="text-2xl font-extrabold">Post<span className="text-sun">Padi</span></span></div>
           <h1 className="mt-2 text-3xl font-extrabold leading-tight">Your WhatsApp Status padi 📲</h1>
           <p className="mt-3 text-white/85">Snap your products, get ready-to-post Status images with captions — in English, Pidgin, Yorùbá, Hausa or Igbo. Set up your shop once.</p>
         </div>

@@ -13,7 +13,7 @@ export default function Home({ shop, products, onAdd, onSample, onOpen, onRun, o
     <div className="min-h-dvh pb-28">
       <header className="bg-padi px-5 pb-16 text-white" style={{ paddingTop: 'max(20px, env(safe-area-inset-top))' }}>
         <div className="flex items-center justify-between">
-          <span className="text-sm font-extrabold uppercase tracking-wide text-sun">PostPadi</span>
+          <span className="flex items-center gap-2"><img src="/icon-192.png" alt="" className="h-9 w-9 rounded-xl ring-2 ring-white/30" /><span className="text-base font-extrabold text-white">Post<span className="text-sun">Padi</span></span></span>
           <button onClick={onSettings} aria-label="Shop settings" className="grid h-11 w-11 place-items-center rounded-full text-xl active:bg-white/15">⚙️</button>
         </div>
         <h1 className="mt-2 text-2xl font-extrabold leading-tight">{greet}, {shop.name} 👋🏾</h1>
