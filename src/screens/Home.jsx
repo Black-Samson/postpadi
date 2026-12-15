@@ -2,7 +2,9 @@ import { BlobImg, Button } from '../components/ui.jsx'
 import { naira } from '../lib/format.js'
 import { postedToday } from '../lib/store.js'
 
-export default function Home({ shop, products, onAdd, onSample, onOpen, onRun, onSettings, onToggleQueue }) {
+export default function Home({ shop, products, onAdd, onAddMany, onSample, onOpen, onRun, onSettings, onToggleQueue, onAsk }) {
+  const top = [...products].filter(p => p.asks > 0).sort((a, b) => b.asks - a.asks).slice(0, 3)
+  const totalAsks = products.reduce((s, p) => s + (p.asks || 0), 0)
   const queued = products.filter(p => p.queued)
   const done = queued.filter(postedToday).length
   const left = queued.length - done
@@ -49,8 +51,35 @@ export default function Home({ shop, products, onAdd, onSample, onOpen, onRun, o
           </Button>
         </section>
 
-        <div className="mt-6 flex items-center justify-between">
+        {top.length > 0 && (
+          <section className="mt-5 rounded-3xl bg-card p-5 shadow-sm">
+            <div className="flex items-baseline justify-between">
+              <h2 className="text-lg font-extrabold">🔥 Most asked</h2>
+              <span className="shrink-0 text-sm font-bold text-ink/60">{totalAsks} asks total</span>
+            </div>
+            <ol className="mt-3 space-y-2">
+              {top.map((p, n) => (
+                <li key={p.id}>
+                  <button onClick={() => onOpen(p.id)} className="flex w-full items-center gap-3 text-left">
+                    <span className="w-5 text-sm font-extrabold text-ink/50">{n + 1}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-bold">#{p.code} {p.name}</span>
+                      <span className="mt-1 block h-2 overflow-hidden rounded-full bg-padi-soft">
+                        <span className="block h-full rounded-full bg-padi" style={{ width: `${(p.asks / top[0].asks) * 100}%` }} />
+                      </span>
+                    </span>
+                    <span className="text-sm font-extrabold text-padi">{p.asks}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-3 text-xs text-ink/55">Post your top items again, or restock them first.</p>
+          </section>
+        )}
+
+        <div className="mt-6 flex items-center justify-between gap-2">
           <h2 className="text-lg font-extrabold">Your products ({products.length})</h2>
+          {products.length > 0 && <Button variant="soft" className="!min-h-10 !py-2 text-sm" onClick={onAddMany}>🖼️ Add many</Button>}
         </div>
 
         {products.length === 0 ? (
@@ -60,6 +89,7 @@ export default function Home({ shop, products, onAdd, onSample, onOpen, onRun, o
             <p className="text-sm text-ink/60">Snap a product and PostPadi will make the Status image and caption for you.</p>
             <div className="mt-4 grid gap-2">
               <Button onClick={onAdd}>📸 Add first product</Button>
+              <Button variant="sun" onClick={onAddMany}>🖼️ Add many at once</Button>
               <Button variant="soft" onClick={onSample}>Try with a sample product</Button>
             </div>
           </div>
@@ -74,6 +104,11 @@ export default function Home({ shop, products, onAdd, onSample, onOpen, onRun, o
                 <div className="p-3">
                   <p className="truncate text-sm font-extrabold">#{p.code} {p.name}</p>
                   <p className="text-sm font-bold text-padi">{naira(p.price) || '—'}</p>
+                  <div className="mt-2 flex items-center justify-between gap-1 rounded-xl bg-padi-soft px-2 py-1">
+                    <span className="text-xs font-bold text-padi">💬 {p.asks || 0} asked</span>
+                    <button onClick={() => onAsk(p.id, 1)} aria-label={`Customer asked about item ${p.code}`}
+                      className="min-h-9 rounded-lg bg-padi px-3 text-xs font-extrabold text-white active:bg-padi-dark">+1</button>
+                  </div>
                   <label className="mt-2 flex items-center gap-2 text-xs font-semibold text-ink/70">
                     <input type="checkbox" className="h-5 w-5 accent-[#0f7b4b]" checked={!!p.queued} onChange={() => onToggleQueue(p.id)} />
                     In today's run

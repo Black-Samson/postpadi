@@ -3,6 +3,7 @@ import Setup from './screens/Setup.jsx'
 import Home from './screens/Home.jsx'
 import Editor from './screens/Editor.jsx'
 import Run from './screens/Run.jsx'
+import Batch from './screens/Batch.jsx'
 import { Toast, Spinner } from './components/ui.jsx'
 import { loadShop, saveShop, loadProducts, saveProducts, todayKey } from './lib/store.js'
 import { renderStatus } from './lib/image.js'
@@ -63,6 +64,19 @@ export default function App() {
         }}
       />
     )
+  } else if (view.name === 'batch') {
+    screen = (
+      <Batch
+        shop={shop}
+        toast={toast}
+        onBack={() => setView({ name: 'home' })}
+        onDone={made => {
+          setProducts(prev => { const list = [...made, ...prev]; saveProducts(list); return list })
+          setView({ name: 'home' })
+          if (made.length) setTimeout(() => toast(`${made.length} Status${made.length === 1 ? '' : 'es'} ready for your morning run ✔`), 50)
+        }}
+      />
+    )
   } else if (view.name === 'run') {
     screen = (
       <Run
@@ -82,6 +96,8 @@ export default function App() {
         shop={shop}
         products={products}
         onAdd={() => setView({ name: 'edit' })}
+        onAddMany={() => setView({ name: 'batch' })}
+        onAsk={(id, d) => update(products.map(p => (p.id === id ? { ...p, asks: Math.max(0, (p.asks || 0) + d) } : p)))}
         onSample={async () => setView({ name: 'edit', photo: await samplePhoto() })}
         onOpen={id => setView({ name: 'edit', id })}
         onRun={() => setView({ name: 'run' })}

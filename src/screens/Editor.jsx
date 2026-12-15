@@ -16,6 +16,7 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
   const [caption, setCaption] = useState(product?.caption || '')
   const [lang, setLang] = useState(product?.lang || shop.lang || 'english')
   const [meaning, setMeaning] = useState(product?.meaning || '')
+  const [asks, setAsks] = useState(product?.asks || 0)
   const [style, setStyle] = useState(product?.style || 'spotlight')
   const [queued, setQueued] = useState(product ? product.queued : true)
   const [status, setStatus] = useState(product?.status || null)
@@ -75,6 +76,7 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
         id: product?.id || crypto.randomUUID(),
         createdAt: product?.createdAt || Date.now(),
         postedOn: product?.postedOn || null,
+        asks,
         code, photo, price, name: name.trim(), caption: caption.trim(), meaning: langOf(lang).beta ? meaning : '', lang, style, queued, status: fresh,
       })
     } finally { setSaving(false) }
@@ -165,6 +167,16 @@ export default function Editor({ shop, product, initialPhoto, onSave, onDelete, 
               )}
             </div>
 
+            {!isNew && (
+              <div className="flex min-h-12 items-center justify-between rounded-2xl bg-card px-4 py-2 shadow-sm">
+                <span className="font-bold">💬 Customers asked</span>
+                <span className="flex items-center gap-2">
+                  <button onClick={() => setAsks(a => Math.max(0, a - 1))} aria-label="Remove one ask" className="h-10 w-10 rounded-full bg-ink/10 text-lg font-bold">−</button>
+                  <span className="w-8 text-center text-lg font-extrabold text-padi">{asks}</span>
+                  <button onClick={() => setAsks(a => a + 1)} aria-label="Add one ask" className="h-10 w-10 rounded-full bg-padi text-lg font-bold text-white">+</button>
+                </span>
+              </div>
+            )}
             <label className="flex min-h-12 items-center justify-between rounded-2xl bg-card px-4 py-3 shadow-sm">
               <span className="font-bold">Add to today's morning run</span>
               <input type="checkbox" className="h-6 w-6 accent-[#0f7b4b]" checked={queued} onChange={e => setQueued(e.target.checked)} />
