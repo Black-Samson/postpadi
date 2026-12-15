@@ -60,14 +60,14 @@ export default function Batch({ shop, onDone, onBack, toast }) {
 
   return (
     <div className="min-h-dvh pb-32">
-      <TopBar title="Add many products" onBack={busy ? undefined : onBack} />
+      <TopBar title="Add more products" onBack={busy ? undefined : onBack} />
       <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={e => { pick(e.target.files); e.target.value = '' }} />
 
       <div className="mx-auto max-w-lg p-4">
         {items.length === 0 ? (
           <button onClick={() => fileRef.current.click()}
             className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-3 rounded-3xl border-4 border-dashed border-padi/40 bg-card text-padi active:bg-padi-soft">
-            <span className="text-6xl">🖼️</span>
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20" /><line x1="4" y1="12" x2="20" y2="12" /></svg>
             <span className="text-xl font-extrabold">Pick up to {MAX} product photos</span>
             <span className="px-6 text-center text-sm text-ink/60">Type each price, then PostPadi makes every Status image and caption for you.</span>
           </button>

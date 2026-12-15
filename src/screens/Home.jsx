@@ -79,7 +79,7 @@ export default function Home({ shop, products, onAdd, onAddMany, onSample, onOpe
 
         <div className="mt-6 flex items-center justify-between gap-2">
           <h2 className="text-lg font-extrabold">Your products ({products.length})</h2>
-          {products.length > 0 && <Button variant="soft" className="!min-h-10 !py-2 text-sm" onClick={onAddMany}>🖼️ Add many</Button>}
+          {products.length > 0 && <Button variant="soft" className="!min-h-11 !py-2 text-sm" onClick={onAddMany}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true" className="mr-1.5 inline-block align-[-5px]"><line x1="12" y1="4" x2="12" y2="20" /><line x1="4" y1="12" x2="20" y2="12" /></svg>Add more</Button>}
         </div>
 
         {products.length === 0 ? (
@@ -89,7 +89,7 @@ export default function Home({ shop, products, onAdd, onAddMany, onSample, onOpe
             <p className="text-sm text-ink/60">Snap a product and PostPadi will make the Status image and caption for you.</p>
             <div className="mt-4 grid gap-2">
               <Button onClick={onAdd}>📸 Add first product</Button>
-              <Button variant="sun" onClick={onAddMany}>🖼️ Add many at once</Button>
+              <Button variant="sun" onClick={onAddMany}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true" className="mr-1.5 inline-block align-[-5px]"><line x1="12" y1="4" x2="12" y2="20" /><line x1="4" y1="12" x2="20" y2="12" /></svg>Add many at once</Button>
               <Button variant="soft" onClick={onSample}>Try with a sample product</Button>
             </div>
           </div>
